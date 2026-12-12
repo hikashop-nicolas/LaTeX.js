@@ -1,0 +1,47 @@
+import { LaTeX } from './latex.ltx.cjs';
+import { Article } from './documentclasses/article.cjs';
+import { Book } from './documentclasses/book.cjs';
+import { Report } from './documentclasses/report.cjs';
+import { Amsthm } from './packages/amsthm.cjs';
+import { XColor } from './packages/xcolor.cjs';
+import { Csquotes } from './packages/csquotes.cjs';
+import { Echo } from './packages/echo.cjs';
+import { Gensymb } from './packages/gensymb.cjs';
+import { Geometry } from './packages/geometry.cjs';
+import { Graphicx } from './packages/graphicx.cjs';
+import { Hyperref } from './packages/hyperref.cjs';
+import { Latexsym } from './packages/latexsym.cjs';
+import { Listings } from './packages/listings.cjs';
+import { Multicol } from './packages/multicol.cjs';
+import { Stix } from './packages/stix.cjs';
+import { Textcomp } from './packages/textcomp.cjs';
+import { Textgreek } from './packages/textgreek.cjs';
+import { Url } from './packages/url.cjs';
+declare const _default: {
+    "latex.ltx": typeof LaTeX;
+    documentclasses: {
+        article: typeof Article;
+        book: typeof Book;
+        report: typeof Report;
+    };
+    packages: {
+        amsthm: typeof Amsthm;
+        color: typeof XColor;
+        xcolor: typeof XColor;
+        csquotes: typeof Csquotes;
+        echo: typeof Echo;
+        gensymb: typeof Gensymb;
+        geometry: typeof Geometry;
+        graphics: typeof Graphicx;
+        graphicx: typeof Graphicx;
+        hyperref: typeof Hyperref;
+        latexsym: typeof Latexsym;
+        listings: typeof Listings;
+        multicol: typeof Multicol;
+        stix: typeof Stix;
+        textcomp: typeof Textcomp;
+        textgreek: typeof Textgreek;
+        url: typeof Url;
+    };
+};
+export default _default;
