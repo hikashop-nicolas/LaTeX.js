@@ -4,6 +4,7 @@ import { Article } from './documentclasses/article.ts'
 import { Book } from './documentclasses/book.ts'
 import { Report } from './documentclasses/report.ts'
 
+import { Amsthm } from './packages/amsthm.ts'
 import { Color } from './packages/color.ts'
 import { XColor } from './packages/xcolor.ts'
 import { Csquotes } from './packages/csquotes.ts'
@@ -32,6 +33,7 @@ export default {
     },
 
     packages: {
+        amsthm: Amsthm,
         color: Color,
         xcolor: XColor,
         csquotes: Csquotes,
