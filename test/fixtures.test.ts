@@ -75,6 +75,14 @@ function runFixture(fixture: Fixture, name: string): void {
 }
 
 
+// line breaks only matter inside <pre>, so keep those and drop the others
+function stripLineBreaks(html: string): string {
+    return html.split(/(<pre[\s>][\s\S]*?<\/pre>)/).map((part, i) =>
+        part.replace(/\r\n|\n|\r/g, i % 2 ? "\n" : "")
+    ).join("");
+}
+
+
 // compare the generated html with the fixture's result
 function htmlTest(fixture: Fixture, name: string): void {
     resetSvgIds();
@@ -100,8 +108,8 @@ function htmlTest(fixture: Fixture, name: string): void {
         throw e;
     }
 
-    htmlIs = decode(htmlIs.replace(/\r\n|\n|\r/g, ""));
-    htmlShould = decode(htmlShould.replace(/\r\n|\n|\r/g, ""));
+    htmlIs = decode(stripLineBreaks(htmlIs));
+    htmlShould = decode(stripLineBreaks(htmlShould));
 
     // if the test failed, write its actual html output to test/html/
     if (htmlIs !== htmlShould) {
