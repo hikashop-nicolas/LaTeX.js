@@ -51,9 +51,14 @@ declare const Generator_base: (abstract new (...args: any[]) => {
     beginTable(spec: import('./tables.cjs').ColumnSpec[], options?: import('./tables.cjs').TableOptions): void;
     endTable(): Table;
     hline(): void;
-    cline(first: number, last: number): void;
-    _rule(rule: import('./tables.cjs').Rule, by: string): void;
+    cline(columns: string): void;
+    rulesHere(by: string): import('./tables.cjs').Rule[];
+    ruleColumns(columns: string, by: string): {
+        first: number;
+        last: number;
+    };
     multicolumn(n: number, spec: import('./tables.cjs').ColumnSpec[], content: unknown): void;
+    multirow(multirow: import('./tables.cjs').MultiRow): void;
     nextCell(): void;
     endRow(space?: Length): void;
     _beginRow(table: import('./tables.cjs').OpenTable, at?: number): void;

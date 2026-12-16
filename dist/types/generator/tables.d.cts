@@ -26,11 +26,31 @@ export type ColumnSpec<TNode = unknown> = {
     content?: TNode;
     skip?: ColumnSkip;
 };
-/** a horizontal rule: \hline, or \cline over the columns first to last (counted from 0) */
+/** a horizontal rule: \hline, \cline over the columns first to last (counted from 0), or one with its own width and space */
 export type Rule = "hline" | {
     first: number;
     last: number;
-};
+} | SpacedRule;
+/**
+ * A horizontal rule of a given width with space above and below it, like those of the booktabs package; only space
+ * if it has no width.
+ */
+export interface SpacedRule {
+    width?: Length;
+    above?: Length;
+    below?: Length;
+    /** the parts of the rule, if it is not over all columns */
+    parts?: RulePart[];
+}
+/** a part of a rule, over the columns first to last (counted from 0), possibly shortened at its ends */
+export interface RulePart {
+    first: number;
+    last: number;
+    /** the width of this part, if it differs from the one of the rule */
+    width?: Length;
+    trimLeft?: Length;
+    trimRight?: Length;
+}
 /** what is at the side of a column: a vertical rule, or the text of an @-expression */
 export type Separator<TNode = unknown> = {
     rule: true;
@@ -51,6 +71,14 @@ export interface Column<TNode = unknown> {
     /** \extracolsep: additional space between this column and the next one */
     skip?: ColumnSkip;
 }
+export interface MultiRow {
+    /** the number of rows; negative if they are above the cell */
+    rows: number;
+    /** the position of the content in these rows: top, center, or bottom */
+    pos: "t" | "c" | "b";
+    /** the width of the content, if it is not its natural width */
+    width?: Length;
+}
 export interface Cell<TNode = unknown> {
     /** how the cell is typeset: the column it is in, or what \multicolumn specified instead */
     column: Column<TNode>;
@@ -58,6 +86,8 @@ export interface Cell<TNode = unknown> {
     span: number;
     /** \multicolumn: the cell replaces the columns it takes, with their separators */
     multicolumn: boolean;
+    /** \multirow: the cell takes the (empty) cells below it as well, or above it */
+    multirow?: MultiRow;
     content: TNode[];
     /** the alignment that was declared in the cell, e.g. with \centering */
     align: Alignment;
@@ -126,13 +156,27 @@ export declare function Tables<TBase extends Constructor<ExpansionAPI & Paragrap
      */
     endTable(): Table;
     hline(): void;
-    cline(first: number, last: number): void;
-    _rule(rule: Rule, by: string): void;
+    cline(columns: string): void;
+    /**
+     * The horizontal rules above the row that begins here, for a macro to add rules to them.
+     *
+     * @param by the macro, for the error message
+     */
+    rulesHere(by: string): Rule[];
+    ruleColumns(columns: string, by: string): {
+        first: number;
+        last: number;
+    };
     /**
      * \multicolumn{n}{spec}{content}: the current cell takes n columns, and it is typeset like spec tells,
      * with only the separators that are given there. This has to be the first thing in the cell.
      */
     multicolumn(n: number, spec: ColumnSpec[], content: unknown): void;
+    /**
+     * \multirow: the current cell takes several rows. Those are known when the table ends, so it is up to the
+     * concrete generator which of them the cell can have: the cells it takes there have to be empty.
+     */
+    multirow(multirow: MultiRow): void;
     nextCell(): void;
     /**
      * \\: end the current row of the innermost table, and begin the next one
@@ -204,7 +248,10 @@ export declare function Tables<TBase extends Constructor<ExpansionAPI & Paragrap
     get options(): import('../options.cjs').Options;
     nextId(): number;
     round(num: number): number;
-    _errorFn: (e: string) => never;
+    _errorFn: (/**
+     * A horizontal rule of a given width with space above and below it, like those of the booktabs package; only space
+     * if it has no width.
+     */ e: string) => never;
     setErrorFn(fn: (msg: string) => never): void;
     error(e: string): never;
     _manager: import('../macro-manager.cjs').MacroManager;

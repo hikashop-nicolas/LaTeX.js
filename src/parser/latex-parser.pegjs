@@ -441,6 +441,9 @@ macro_args =
       / &{ return m.nextArg("v?") }   v: vector?                                                                { m.addParsedArg(v); }
       / &{ return m.nextArg("cols") } c:(columns        / &{ m.argError("column specification missing") })      { m.addParsedArg(c); }
 
+      / &{ return m.nextArg("trim?") } t: rule_trim?                                                            { m.addParsedArg(t); }
+      / &{ return m.nextArg("w") }    w:(multirow_width / &{ m.argError("width expected: a length, * or =") })  { m.addParsedArg(w); }
+
         // ignore spaces
       / &{ return m.nextArg("is") }   skip_space
         // the space hack: hmode_macro does it after the macro is executed
@@ -967,6 +970,16 @@ cell_content =
 
         return g.inParagraphCell() ? g.create(Elements.linebreak) : g.createText(g.sp);
     }
+
+// (trim) of a \cmidrule (booktabs): l and r, each with an optional {length}; without one, it is true
+rule_trim =
+    _ "(" _ sides:(@[lr] _ @length_group? _)* ")"
+    { return Object.fromEntries(sides.map(([side, length]) => [side, length ?? true])); }
+// the width of a \multirow: {length}, * (the natural width) or = (the width of the column)
+multirow_width =
+      length_group
+    / _ begin_group _ @$[*=] _ end_group
+    / _ @$[*=]
 
 // \\[space] ends a row of a table
 row_end =

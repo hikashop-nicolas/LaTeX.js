@@ -7,7 +7,7 @@ export type MacroMode = "H" | "V" | "HV" | "P";
  * All valid LaTeX macro argument types.
  */
 export type ArgType = MandatoryArgType | OptionalArgType | "s";
-export type MandatoryArgType = "g" | "hg" | "hg-is" | "h" | "i" | "ie" | "k" | "csv" | "kv" | "u" | "c" | "c-ml" | "c-ssp" | "c-spl" | "cs" | "reg" | "r" | "rb" | "l" | "cl" | "n" | "f" | "v" | "is" | "sh" | "X" | "cols";
+export type MandatoryArgType = "g" | "hg" | "hg-is" | "h" | "i" | "ie" | "k" | "csv" | "kv" | "u" | "c" | "c-ml" | "c-ssp" | "c-spl" | "cs" | "reg" | "r" | "rb" | "l" | "cl" | "n" | "f" | "v" | "is" | "sh" | "X" | "cols" | "trim?" | "w";
 /** the parsed argument of type "reg", for \the and \showthe: a counter (\value{name}) or a length (\name) */
 export type Register = {
     counter: string;

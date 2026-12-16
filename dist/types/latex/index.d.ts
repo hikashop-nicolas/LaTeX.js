@@ -3,6 +3,7 @@ import { Article } from './documentclasses/article.ts';
 import { Book } from './documentclasses/book.ts';
 import { Report } from './documentclasses/report.ts';
 import { Amsthm } from './packages/amsthm.ts';
+import { Booktabs } from './packages/booktabs.ts';
 import { XColor } from './packages/xcolor.ts';
 import { Csquotes } from './packages/csquotes.ts';
 import { Echo } from './packages/echo.ts';
@@ -13,6 +14,7 @@ import { Hyperref } from './packages/hyperref.ts';
 import { Latexsym } from './packages/latexsym.ts';
 import { Listings } from './packages/listings.ts';
 import { Multicol } from './packages/multicol.ts';
+import { Multirow } from './packages/multirow.ts';
 import { Parskip } from './packages/parskip.ts';
 import { Stix } from './packages/stix.ts';
 import { Textcomp } from './packages/textcomp.ts';
@@ -27,6 +29,7 @@ declare const _default: {
     };
     packages: {
         amsthm: typeof Amsthm;
+        booktabs: typeof Booktabs;
         color: typeof XColor;
         xcolor: typeof XColor;
         csquotes: typeof Csquotes;
@@ -39,6 +42,7 @@ declare const _default: {
         latexsym: typeof Latexsym;
         listings: typeof Listings;
         multicol: typeof Multicol;
+        multirow: typeof Multirow;
         parskip: typeof Parskip;
         stix: typeof Stix;
         textcomp: typeof Textcomp;

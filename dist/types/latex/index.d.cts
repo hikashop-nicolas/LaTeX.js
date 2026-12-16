@@ -3,6 +3,7 @@ import { Article } from './documentclasses/article.cjs';
 import { Book } from './documentclasses/book.cjs';
 import { Report } from './documentclasses/report.cjs';
 import { Amsthm } from './packages/amsthm.cjs';
+import { Booktabs } from './packages/booktabs.cjs';
 import { XColor } from './packages/xcolor.cjs';
 import { Csquotes } from './packages/csquotes.cjs';
 import { Echo } from './packages/echo.cjs';
@@ -13,6 +14,7 @@ import { Hyperref } from './packages/hyperref.cjs';
 import { Latexsym } from './packages/latexsym.cjs';
 import { Listings } from './packages/listings.cjs';
 import { Multicol } from './packages/multicol.cjs';
+import { Multirow } from './packages/multirow.cjs';
 import { Parskip } from './packages/parskip.cjs';
 import { Stix } from './packages/stix.cjs';
 import { Textcomp } from './packages/textcomp.cjs';
@@ -27,6 +29,7 @@ declare const _default: {
     };
     packages: {
         amsthm: typeof Amsthm;
+        booktabs: typeof Booktabs;
         color: typeof XColor;
         xcolor: typeof XColor;
         csquotes: typeof Csquotes;
@@ -39,6 +42,7 @@ declare const _default: {
         latexsym: typeof Latexsym;
         listings: typeof Listings;
         multicol: typeof Multicol;
+        multirow: typeof Multirow;
         parskip: typeof Parskip;
         stix: typeof Stix;
         textcomp: typeof Textcomp;
