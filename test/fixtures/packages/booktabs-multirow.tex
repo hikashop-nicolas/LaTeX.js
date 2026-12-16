@@ -1,0 +1,31 @@
+#
+booktabs and \multirow together
+.
+\documentclass{article}
+\usepackage{booktabs,multirow}
+
+\begin{document}
+\begin{tabular}{lccc}
+  \toprule
+  \multirow{2}{*}{Name} & \multicolumn{2}{c}{Scores} & \multirow{2}{*}{Sum} \\
+  \cmidrule(lr){2-3}
+        & a & b & \\
+  \midrule
+  \multirow{2}{*}{Ada} & 1 & 2 & 3 \\
+        & 4 & 5 & 9 \\
+  \bottomrule
+\end{tabular}
+\end{document}
+.
+<div class="body"><p-latex role="paragraph">
+<table class="tabular"><tbody>
+<tr class="spacedrule" style="--rulewidth:1.063px;--aboverule:0px;--belowrule:3.718px" aria-hidden="true"><td class="rule" colspan="4"></td></tr>
+<tr><td class="l multirow" rowspan="3">Name</td><td class="c" colspan="2">Scores</td><td class="c multirow" rowspan="3">Sum</td></tr>
+<tr class="spacedrule" style="--rulewidth:0.399px;--aboverule:2.288px;--belowrule:3.718px" aria-hidden="true"><td class="rule" style="padding-left:6.642px;padding-right:6.642px" colspan="2"></td></tr>
+<tr><td class="c">a</td><td class="c">b</td></tr>
+<tr class="spacedrule" style="--rulewidth:0.664px;--aboverule:2.288px;--belowrule:3.718px" aria-hidden="true"><td class="rule" colspan="4"></td></tr>
+<tr><td class="l multirow" rowspan="2">Ada</td><td class="c">1</td><td class="c">2</td><td class="c">3</td></tr>
+<tr><td class="c">4</td><td class="c">5</td><td class="c">9</td></tr>
+<tr class="spacedrule" style="--rulewidth:1.063px;--aboverule:2.288px;--belowrule:0px" aria-hidden="true"><td class="rule" colspan="4"></td></tr></tbody></table></p-latex>
+</div>
+.

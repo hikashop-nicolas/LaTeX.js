@@ -149,6 +149,7 @@ The rest of the list (array entries) declares the arguments:
 |  `v`  | ( )  | vector, a pair of coordinates        | (float/length, float/length) |
 | `v?`  |      | optional vector                      |||
 | `trim?` | ( ) | optional trimming of a rule          | `l` and `r`, each with an optional \{length\} | `{ l, r }`, each a length, `true` without one, or `undefined` |
+|  `w`  | \{ } | width of a `\multirow`               | a TeX length, or `*` or `=` with or without braces | the length, `"*"` or `"="` |
 |||||
 | `is`  |     | ignore (following) spaces             |||
 | `sh`  |     | space hack: if a space comes right before the macro, ignore the spaces after it so that only one remains |||
