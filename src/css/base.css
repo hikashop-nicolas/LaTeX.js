@@ -666,6 +666,16 @@ span.rule {
     margin-bottom: 2px;
 }
 
+/* xcolor's \colorbox and \fcolorbox */
+.colorbox {
+    padding: var(--fboxsep);
+}
+
+.fcolorbox {
+    padding: var(--fboxsep);
+    border: var(--fboxrule) solid;
+}
+
 
 /****************/
 /* environments */
