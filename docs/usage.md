@@ -207,7 +207,7 @@ containing page.
 
 The document classes `article`, `book` and `report` are built in, and so are these packages, several of them only in
 part: `color`, `xcolor`, `graphics`, `graphicx`, `hyperref`, `url`, `multicol`, `parskip`, `latexsym`, `gensymb`,
-`textcomp`, `textgreek`, `stix`, `geometry` and `csquotes`. `\usepackage` also accepts `calc`, `picture`, `pict2e`,
+`textcomp`, `textgreek`, `stix`, `geometry`, `csquotes` and `listings`. `\usepackage` also accepts `calc`, `picture`, `pict2e`,
 `pspicture`, `keyval` and `comment`: the parts of them that <latex/>.js supports are built into its core.
 
 Some macros of these packages are accepted but ignored: `\hypersetup` (`hyperref`), `\urlstyle` (`url`), and the
